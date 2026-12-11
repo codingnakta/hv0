@@ -1,0 +1,1010 @@
+{
+ "id": "SCN_PRO_01",
+ "title": "좋은 아침",
+ "room": "apartment_room",
+ "date": "2069-04-12",
+ "next": "SCN_PRO_02",
+ "ops": [
+  {
+   "op": "cut",
+   "id": "CUT01"
+  },
+  {
+   "op": "fade",
+   "to": "out",
+   "ms": 0
+  },
+  {
+   "op": "object",
+   "id": "door",
+   "state": 0
+  },
+  {
+   "op": "object",
+   "id": "curtain",
+   "state": 0
+  },
+  {
+   "op": "object",
+   "id": "blanket",
+   "state": "cover"
+  },
+  {
+   "op": "light",
+   "state": "gap",
+   "ms": 0
+  },
+  {
+   "op": "camera",
+   "zoom": 1.5,
+   "center": "bedView",
+   "ms": 0
+  },
+  {
+   "op": "show",
+   "who": "child",
+   "pose": "lie",
+   "at": "childLie"
+  },
+  {
+   "op": "control",
+   "enabled": false
+  },
+  {
+   "op": "wait",
+   "ms": 600
+  },
+  {
+   "op": "dateCard",
+   "text": "2069년 4월 12일",
+   "ms": 2800
+  },
+  {
+   "op": "fade",
+   "to": "in",
+   "ms": 1800
+  },
+  {
+   "op": "wait",
+   "ms": 1400
+  },
+  {
+   "op": "sound",
+   "id": "knock"
+  },
+  {
+   "op": "wait",
+   "ms": 500
+  },
+  {
+   "op": "sound",
+   "id": "knock"
+  },
+  {
+   "op": "wait",
+   "ms": 700
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "일어났어?"
+  },
+  {
+   "op": "wait",
+   "ms": 1500
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "엄마 들어간다?"
+  },
+  {
+   "op": "wait",
+   "ms": 400
+  },
+  {
+   "op": "object",
+   "id": "door",
+   "state": 1,
+   "ms": 250
+  },
+  {
+   "op": "wait",
+   "ms": 250
+  },
+  {
+   "op": "object",
+   "id": "door",
+   "state": 2,
+   "ms": 250
+  },
+  {
+   "op": "show",
+   "who": "hana",
+   "pose": "front_0",
+   "at": "hanaHall"
+  },
+  {
+   "op": "parallel",
+   "ops": [
+    {
+     "op": "move",
+     "who": "hana",
+     "path": [
+      "hanaDoorFront",
+      "hanaBedside"
+     ]
+    },
+    {
+     "op": "camera",
+     "zoom": 1.5,
+     "center": "bedView",
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "op": "pose",
+   "who": "hana",
+   "pose": "left_0"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "어휴, 아직도 자고 있네.",
+   "pose": "left_0"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "안 자는데...",
+   "pose": "lie"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "안 자는 사람이 왜 눈을 감고 있어?",
+   "pose": "left_0"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "그냥 감고 있는 거야.",
+   "pose": "lie"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "그래? 그럼 학교도 눈 감고 갈 거야?",
+   "pose": "left_0"
+  },
+  {
+   "op": "object",
+   "id": "blanket",
+   "state": "over_head"
+  },
+  {
+   "op": "hide",
+   "who": "child"
+  },
+  {
+   "op": "wait",
+   "ms": 500
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "엄마, 5분만..."
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "아까도 5분만 잔다며.",
+   "pose": "left_0"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "아까는 너무 조금 잤어."
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "엄마도 조금 잤거든?",
+   "pose": "left_0"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "그럼 엄마도 같이 자자."
+  },
+  {
+   "op": "wait",
+   "ms": 300
+  },
+  {
+   "op": "show",
+   "who": "child",
+   "pose": "lie_open",
+   "at": "childLie"
+  },
+  {
+   "op": "object",
+   "id": "blanket",
+   "state": "cover"
+  },
+  {
+   "op": "wait",
+   "ms": 500
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "여기 누워.",
+   "pose": "lie_open"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "어머, 엄마 자리도 만들어 줬어?",
+   "pose": "left_0"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "응.",
+   "pose": "lie_happy"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "아이고, 고마워라.",
+   "pose": "left_0"
+  },
+  {
+   "op": "move",
+   "who": "hana",
+   "path": [
+    "hanaBedside",
+    "hanaSitApproach"
+   ]
+  },
+  {
+   "op": "pose",
+   "who": "hana",
+   "pose": "sit",
+   "at": "hanaSit"
+  },
+  {
+   "op": "wait",
+   "ms": 500
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "근데 우리 둘 다 지금 자면 큰일 나는데?",
+   "pose": "sit"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "왜?",
+   "pose": "lie_open"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "너는 학교 늦고, 엄마는 회사 늦고.",
+   "pose": "sit"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "둘 다 안 가면 되잖아.",
+   "pose": "lie_happy"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "이야, 좋은 방법이네.",
+   "pose": "sit"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "그치?",
+   "pose": "lie_open"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "안 돼.",
+   "pose": "sit"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "아아...",
+   "pose": "lie_squint"
+  },
+  {
+   "op": "object",
+   "id": "blanket",
+   "state": "over_head"
+  },
+  {
+   "op": "hide",
+   "who": "child"
+  },
+  {
+   "op": "wait",
+   "ms": 700
+  },
+  {
+   "op": "cut",
+   "id": "CUT02"
+  },
+  {
+   "op": "pose",
+   "who": "hana",
+   "pose": "sit"
+  },
+  {
+   "op": "wait",
+   "ms": 500
+  },
+  {
+   "op": "nameInput",
+   "title": "당신의 이름은 무엇인가요?"
+  },
+  {
+   "op": "wait",
+   "ms": 400
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "{PLAYER_NAME}~ 엄마 얼굴 좀 보자.",
+   "pose": "sit"
+  },
+  {
+   "op": "wait",
+   "ms": 300
+  },
+  {
+   "op": "object",
+   "id": "blanket",
+   "state": "peek"
+  },
+  {
+   "op": "show",
+   "who": "child",
+   "pose": "lie_open",
+   "at": "childLie"
+  },
+  {
+   "op": "wait",
+   "ms": 600
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "잘 잤어?",
+   "pose": "sit"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "응.",
+   "pose": "lie_open"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "무슨 꿈 꿨어?",
+   "pose": "sit"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "기억 안 나.",
+   "pose": "lie_open"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "하나도?",
+   "pose": "sit"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "음... 엄마 나왔던 것 같아.",
+   "pose": "lie_happy"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "엄마가 뭐 했는데?",
+   "pose": "sit"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "모르겠어. 그냥 있었어.",
+   "pose": "lie_open"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "그래? 엄마는 네 꿈도 꿀 시간이 없었는데.",
+   "pose": "sit"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "왜?",
+   "pose": "lie_open"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "어제 늦게까지 일했잖아.",
+   "pose": "sit"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "엄마 요즘 맨날 늦게 자.",
+   "pose": "lie_open"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "그러게. 이제 좀 일찍 잘 수 있으면 좋겠다.",
+   "pose": "sit"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "오늘은 일찍 와?",
+   "pose": "lie_open"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "오늘은 노력해 볼게.",
+   "pose": "sit"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "맨날 노력한대.",
+   "pose": "lie_open"
+  },
+  {
+   "op": "pose",
+   "who": "hana",
+   "pose": "sit_laugh"
+  },
+  {
+   "op": "wait",
+   "ms": 600
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "우리 애가 이제 엄마한테 잔소리도 하네.",
+   "pose": "sit_laugh"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "엄마도 나한테 맨날 하잖아.",
+   "pose": "lie_happy"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "알았어, 알았어.",
+   "pose": "sit_laugh"
+  },
+  {
+   "op": "cut",
+   "id": "CUT03"
+  },
+  {
+   "op": "object",
+   "id": "blanket",
+   "state": "lap"
+  },
+  {
+   "op": "pose",
+   "who": "child",
+   "pose": "sit",
+   "at": "childSit"
+  },
+  {
+   "op": "wait",
+   "ms": 500
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "엄마, 이번에 쉬는 날에는 뭐 해?",
+   "pose": "sit"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "아직 정한 거 없는데. 왜?",
+   "pose": "sit"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "우리 놀러 가면 안 돼?",
+   "pose": "sit"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "어디 가고 싶은데?",
+   "pose": "sit"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "놀이공원!",
+   "pose": "sit_happy"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "또?",
+   "pose": "sit"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "저번에 다 못 탔잖아.",
+   "pose": "sit"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "네가 무섭다고 안 탄 거잖아.",
+   "pose": "sit"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "이번에는 탈 수 있어.",
+   "pose": "sit"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "그 높은 거?",
+   "pose": "sit"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "응!",
+   "pose": "sit_happy"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "타다가 또 울면?",
+   "pose": "sit"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "안 울어! 나 이제 여덟 살이야.",
+   "pose": "sit_happy"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "아, 그러시구나. 여덟 살이시구나.",
+   "pose": "sit"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "엄마!",
+   "pose": "sit"
+  },
+  {
+   "op": "pose",
+   "who": "child",
+   "pose": "sit_happy"
+  },
+  {
+   "op": "pose",
+   "who": "hana",
+   "pose": "pat"
+  },
+  {
+   "op": "wait",
+   "ms": 900
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "그래. 이번에 엄마 쉬는 날에 가자.",
+   "pose": "pat"
+  },
+  {
+   "op": "pose",
+   "who": "hana",
+   "pose": "sit"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "진짜?",
+   "pose": "sit_happy"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "응.",
+   "pose": "sit_laugh"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "약속해.",
+   "pose": "sit_reach"
+  },
+  {
+   "op": "pose",
+   "who": "child",
+   "pose": "sit_reach"
+  },
+  {
+   "op": "wait",
+   "ms": 600
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "약속.",
+   "pose": "reach"
+  },
+  {
+   "op": "wait",
+   "ms": 900
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "도장도 찍어야 돼.",
+   "pose": "sit_reach"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "아이고, 꼼꼼하기도 해라.",
+   "pose": "reach_happy"
+  },
+  {
+   "op": "pose",
+   "who": "child",
+   "pose": "sit_reach_happy"
+  },
+  {
+   "op": "pose",
+   "who": "hana",
+   "pose": "reach_happy"
+  },
+  {
+   "op": "wait",
+   "ms": 900
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "복사도!",
+   "pose": "sit_reach_happy"
+  },
+  {
+   "op": "pose",
+   "who": "child",
+   "pose": "sit"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "이제 그만하고 일어나세요.",
+   "pose": "sit"
+  },
+  {
+   "op": "cut",
+   "id": "CUT04"
+  },
+  {
+   "op": "pose",
+   "who": "hana",
+   "pose": "right_0",
+   "at": "hanaSitApproach"
+  },
+  {
+   "op": "wait",
+   "ms": 300
+  },
+  {
+   "op": "parallel",
+   "ops": [
+    {
+     "op": "move",
+     "who": "hana",
+     "path": [
+      "hanaBedside",
+      "hanaWindowApproach",
+      "hanaWindow"
+     ]
+    },
+    {
+     "op": "camera",
+     "zoom": 1.25,
+     "center": "windowView",
+     "ms": 1600
+    }
+   ]
+  },
+  {
+   "op": "pose",
+   "who": "hana",
+   "pose": "back"
+  },
+  {
+   "op": "wait",
+   "ms": 400
+  },
+  {
+   "op": "pose",
+   "who": "hana",
+   "pose": "curtain_0"
+  },
+  {
+   "op": "wait",
+   "ms": 300
+  },
+  {
+   "op": "parallel",
+   "ops": [
+    {
+     "op": "object",
+     "id": "curtain",
+     "state": 1,
+     "ms": 1300
+    },
+    {
+     "op": "light",
+     "state": "open",
+     "ms": 1500
+    },
+    {
+     "op": "pose",
+     "who": "hana",
+     "pose": "curtain_1"
+    }
+   ]
+  },
+  {
+   "op": "pose",
+   "who": "child",
+   "pose": "sit_shield"
+  },
+  {
+   "op": "wait",
+   "ms": 300
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "아, 눈부셔!",
+   "pose": "sit_shield"
+  },
+  {
+   "op": "pose",
+   "who": "hana",
+   "pose": "right_0"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "햇빛 좋다. 오늘 날씨 엄청 좋네.",
+   "pose": "right_0"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "엄마는 왜 아침마다 커튼 열어?",
+   "pose": "sit"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "그래야 네가 일어나지.",
+   "pose": "right_0"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "나 이제 일어날 건데.",
+   "pose": "sit"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "그러니까 엄마가 열어 준 거지.",
+   "pose": "right_0"
+  },
+  {
+   "op": "move",
+   "who": "hana",
+   "path": [
+    "hanaWindowApproach",
+    "hanaMid"
+   ]
+  },
+  {
+   "op": "pose",
+   "who": "hana",
+   "pose": "left_0"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "세수하고 나와. 아침 다 해 놨어.",
+   "pose": "left_0"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "오늘 뭐 먹어?",
+   "pose": "sit"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "네가 좋아하는 거.",
+   "pose": "left_0"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "계란말이?",
+   "pose": "sit"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "맞혀 봐.",
+   "pose": "left_0"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "소시지?",
+   "pose": "sit"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "나와서 보세요.",
+   "pose": "left_0"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "둘 다?",
+   "pose": "sit_happy"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "빨리 나오면 둘 다 먹을 수 있겠네.",
+   "pose": "left_0"
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "엄마 먼저 먹으면 안 돼!",
+   "pose": "sit_happy"
+  },
+  {
+   "op": "say",
+   "who": "hana",
+   "text": "그건 네가 얼마나 빨리 나오느냐에 달렸지.",
+   "pose": "left_0"
+  },
+  {
+   "op": "move",
+   "who": "hana",
+   "path": [
+    "hanaDoorFront",
+    "hanaHall"
+   ]
+  },
+  {
+   "op": "hide",
+   "who": "hana"
+  },
+  {
+   "op": "wait",
+   "ms": 500
+  },
+  {
+   "op": "say",
+   "who": "child",
+   "text": "나 지금 간다고!",
+   "pose": "sit_happy"
+  },
+  {
+   "op": "wait",
+   "ms": 300
+  },
+  {
+   "op": "object",
+   "id": "blanket",
+   "state": "thrown"
+  },
+  {
+   "op": "pose",
+   "who": "child",
+   "pose": "edge_right",
+   "at": "childEdge"
+  },
+  {
+   "op": "wait",
+   "ms": 600
+  },
+  {
+   "op": "parallel",
+   "ops": [
+    {
+     "op": "move",
+     "who": "child",
+     "path": [
+      "childFloor"
+     ],
+     "speed": 40
+    },
+    {
+     "op": "camera",
+     "zoom": 1,
+     "center": "roomCenter",
+     "ms": 1200
+    }
+   ]
+  },
+  {
+   "op": "pose",
+   "who": "child",
+   "pose": "right_0"
+  },
+  {
+   "op": "cut",
+   "id": "CUT05"
+  },
+  {
+   "op": "ui",
+   "objective": "목표: 아침을 먹으러 가기",
+   "moveHint": true
+  },
+  {
+   "op": "control",
+   "enabled": true
+  },
+  {
+   "op": "complete"
+  }
+ ]
+}

@@ -81,7 +81,7 @@ export function buildBlankets(): { names: string[]; frames: Canvas[] } {
     ['over_head_1', { from: TOP + 2, dome: true, tuft: true, breath: 1 }],
     ['peek', { from: chin - 2, hem: true }],
     ['peek_1', { from: chin - 2, hem: true, breath: 1 }],
-    ['lap', { from: TOP + 16, hem: true, lap: true }],
+    ['lap', { from: TOP + 17, hem: true, lap: true }],
     ['thrown', { from: FRONT - 8, heap: true }],
   ];
   return { names: s.map(([n]) => n), frames: s.map(([, o]) => paintBlanket(o)) };

@@ -22,3 +22,30 @@
   - 물건: PNG와 `manifest.json`, 모아 보기 `sheet.png`
 - `npm run sprites:check`: 픽셀 규칙(반투명 없음, 쓴 색이 팔레트 파일에 있음)을 검사한다
 - `art/preview/`: 확인용으로 커밋해 두는 시트와 미리 보기
+
+## 플레이 가능한 장면: SCN_PRO_01 「좋은 아침」
+
+2069년 4월 12일 아침, 여덟 살 주인공의 방. 엄마(하나)가 깨우러 들어오고, 이름을 입력하고, 커튼을 열고, 아이가 침대에서 내려와 직접 걷기 시작할 때까지.
+
+```bash
+npm install
+npm run dev        # 브라우저에서 http://localhost:5173
+npm run electron   # 데스크톱 창 (빌드 후 Electron으로 실행, 완전 오프라인)
+npm run typecheck
+npm test
+```
+
+조작: 대사 넘기기 Space / Enter / Z / 클릭 (글자가 나오는 중이면 먼저 문장을 다 보여 준다). 이동 방향키 또는 WASD. Electron 창에서 F11은 전체 화면.
+
+구조
+
+- `src/data/scenes/SCN_PRO_01.json`: 장면 데이터 (대사, 연출 명령). 확정 대본 원문은 `tests/fixtures/SCN_PRO_01.script.txt`이고 테스트가 대사 86줄이 그대로인지 확인한다
+- `src/data/rooms/apartment_room.json`: 방 배치, 걸을 수 있는 범위, 무대 좌표
+- `src/scenario/`: 장면과 상관없는 시나리오 실행기 (`runner.ts`)와 명령 형식 (`types.ts`)
+- `src/game/PrologueScene.ts`: Phaser 무대. 레이어(창밖, 벽·바닥, 가구, 사물, 캐릭터, 이불, 빛, UI), 걷기, 카메라, 빛 전환
+- `src/ui/`: React 화면 (대화창, 이름 입력, 날짜, 목표)
+- `src/state/store.ts`: Zustand 상태. 프롤로그 걷기는 `branch.flags.can_walk`를 바꾸지 않는다
+- `electron/main.ts`: 데스크톱 진입점 (Node 권한 없는 렌더러, 외부 요청 차단)
+- `public/fonts/`: SUIT Variable과 라이선스(OFL)
+
+장면 그래픽은 240×135 원본을 8배로 키워 1920×1080으로 그린다. `npm run art`가 `art/scenes/pro01/`의 코드로 `public/assets/pro01/`를 다시 만들고, `npm run art:preview`는 확인용 장면 그림도 `art/out/pro01/`에 남긴다 (개발 서버가 켜져 있으면 다시 켜야 새 파일을 읽는다).

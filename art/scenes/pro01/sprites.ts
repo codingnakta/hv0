@@ -412,7 +412,8 @@ export function buildHana(): { frames: Canvas[]; names: string[] } {
   const pat = set(sit, ARM_PAT.filter(([y, x]) => sit[y + 3][x] === '.' || x < 4).map(([y, x, ch]) => [y + 3, x, ch] as [number, number, string]));
   add('pat', sf('happy', false, pat));
   add('pat_talk', sf('happy', true, pat));
-  const reach = set(sit, ARM_REACH.map(([y, x, ch]) => [y + 3, x, ch] as [number, number, string]));
+  // 아이가 내민 손과 높이를 맞춘다 (어깨 높이로 곧게 뻗음)
+  const reach = set(sit, ARM_REACH.map(([y, x, ch]) => [y, x, ch] as [number, number, string]));
   add('reach', sf('open', false, reach));
   add('reach_talk', sf('open', true, reach));
   add('reach_happy', sf('happy', true, reach));

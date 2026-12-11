@@ -1,2 +1,4 @@
 node_modules
 art/out
+dist
+dist-electron

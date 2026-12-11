@@ -1,0 +1,164 @@
+/* 글꼴 SUIT Variable은 main.tsx에서 로컬 파일로 등록한다. */
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; width: 100%; height: 100%; background: #000; overflow: hidden; }
+body {
+  font-family: 'SUIT Variable', sans-serif;
+  color: #f4efe6;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* 16:9 화면. 내부 크기는 1920×1080 기준 px를 cqw로 바꿔 쓴다 (1px = 100/1920 cqw). */
+.frame { width: 100%; height: 100%; display: grid; place-items: center; }
+.screen {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  container-type: size;
+  overflow: hidden;
+  background: #000;
+  --u: calc(100cqw / 1920);
+}
+.game, .game canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; margin: 0 !important; }
+.game canvas { image-rendering: pixelated; }
+
+/* 대화창 */
+.dialogue {
+  position: absolute;
+  left: calc(260 * var(--u));
+  right: calc(260 * var(--u));
+  bottom: calc(56 * var(--u));
+  min-height: calc(196 * var(--u));
+  padding: calc(30 * var(--u)) calc(48 * var(--u)) calc(34 * var(--u));
+  background: rgba(20, 17, 22, 0.78);
+  border: calc(2 * var(--u)) solid rgba(255, 244, 226, 0.14);
+  border-radius: calc(14 * var(--u));
+  box-shadow: 0 calc(8 * var(--u)) calc(32 * var(--u)) rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  animation: rise 160ms ease-out;
+}
+.dialogue-speaker {
+  font-weight: 600;
+  font-size: calc(26 * var(--u));
+  color: #ffd9a6;
+  letter-spacing: 0.02em;
+  margin-bottom: calc(12 * var(--u));
+}
+.dialogue-text {
+  margin: 0;
+  font-weight: 400;
+  font-size: calc(29 * var(--u));
+  line-height: 1.55;
+  word-break: keep-all;
+  color: #f7f2ea;
+}
+.dialogue-rest { visibility: hidden; }
+.dialogue-next {
+  position: absolute;
+  right: calc(34 * var(--u));
+  bottom: calc(26 * var(--u));
+  width: 0; height: 0;
+  border-left: calc(9 * var(--u)) solid transparent;
+  border-right: calc(9 * var(--u)) solid transparent;
+  border-top: calc(11 * var(--u)) solid #ffd9a6;
+  animation: bob 900ms ease-in-out infinite;
+}
+@keyframes bob { 50% { transform: translateY(calc(5 * var(--u))); } }
+@keyframes rise { from { opacity: 0; transform: translateY(calc(8 * var(--u))); } }
+
+/* 이름 입력 */
+.name-layer {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  background: rgba(10, 8, 12, 0.45);
+  animation: appear 260ms ease-out;
+}
+.name-box {
+  width: calc(720 * var(--u));
+  padding: calc(52 * var(--u)) calc(60 * var(--u)) calc(44 * var(--u));
+  background: rgba(22, 19, 24, 0.9);
+  border: calc(2 * var(--u)) solid rgba(255, 244, 226, 0.16);
+  border-radius: calc(18 * var(--u));
+  text-align: center;
+}
+.name-title { margin: 0 0 calc(36 * var(--u)); font-weight: 600; font-size: calc(36 * var(--u)); color: #fbf5ec; }
+.name-field {
+  width: 100%;
+  font: inherit;
+  font-weight: 500;
+  font-size: calc(34 * var(--u));
+  text-align: center;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+  border: none;
+  border-bottom: calc(3 * var(--u)) solid rgba(255, 217, 166, 0.55);
+  border-radius: calc(8 * var(--u)) calc(8 * var(--u)) 0 0;
+  padding: calc(14 * var(--u)) calc(16 * var(--u));
+  outline: none;
+  user-select: text;
+}
+.name-field:focus { border-bottom-color: #ffd9a6; background: rgba(255, 255, 255, 0.09); }
+.name-foot { display: flex; align-items: center; justify-content: space-between; margin-top: calc(28 * var(--u)); }
+.name-help, .name-error { font-size: calc(22 * var(--u)); }
+.name-help { color: rgba(244, 239, 230, 0.5); }
+.name-error { color: #ff9f8a; }
+.name-ok {
+  font: inherit; font-weight: 600; font-size: calc(26 * var(--u));
+  color: #2a2018; background: #ffd9a6;
+  border: none; border-radius: calc(10 * var(--u));
+  padding: calc(12 * var(--u)) calc(40 * var(--u));
+  cursor: pointer;
+}
+.name-ok:disabled { background: rgba(255, 217, 166, 0.25); color: rgba(42, 32, 24, 0.6); cursor: default; }
+@keyframes appear { from { opacity: 0; } }
+
+/* 날짜 자막 */
+.date-card {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  z-index: 3;
+  font-weight: 500;
+  font-size: calc(38 * var(--u));
+  letter-spacing: 0.12em;
+  color: #efe7da;
+  animation-name: date-card;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+@keyframes date-card { 0% { opacity: 0; } 22% { opacity: 1; } 78% { opacity: 1; } 100% { opacity: 0; } }
+
+/* 검은 화면 */
+.fade { position: absolute; inset: 0; z-index: 2; background: #000; pointer-events: none; transition-property: opacity; transition-timing-function: ease-in-out; }
+
+/* 목표와 이동 안내 */
+.hud { position: absolute; left: calc(48 * var(--u)); top: calc(40 * var(--u)); animation: appear 600ms ease-out; }
+.objective {
+  display: inline-block;
+  font-weight: 600;
+  font-size: calc(28 * var(--u));
+  padding: calc(12 * var(--u)) calc(24 * var(--u));
+  background: rgba(20, 17, 22, 0.7);
+  border-left: calc(5 * var(--u)) solid #ffd9a6;
+  border-radius: calc(6 * var(--u));
+}
+.move-hint {
+  display: flex; align-items: center; gap: calc(10 * var(--u));
+  margin-top: calc(14 * var(--u));
+  font-size: calc(22 * var(--u));
+  color: rgba(247, 242, 234, 0.9);
+  padding: calc(8 * var(--u)) calc(16 * var(--u));
+  background: rgba(20, 17, 22, 0.55);
+  border-radius: calc(6 * var(--u));
+  width: max-content;
+  transition: opacity 700ms ease;
+}
+.move-hint.hidden { opacity: 0; }
+.move-hint .keys { display: inline-flex; gap: calc(4 * var(--u)); }
+.move-hint .or { color: rgba(247, 242, 234, 0.55); }
+kbd {
+  font: inherit; font-weight: 600; font-size: calc(18 * var(--u));
+  min-width: calc(30 * var(--u)); height: calc(30 * var(--u));
+  display: inline-grid; place-items: center;
+  border: calc(2 * var(--u)) solid rgba(247, 242, 234, 0.55);
+  border-radius: calc(5 * var(--u));
+}
