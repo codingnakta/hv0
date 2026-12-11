@@ -15,6 +15,14 @@ function wheelX(cx: number, cy: number, cz: number, r: number, halfT: number): S
   };
 }
 
+/** 가로 반지름 a, 세로 반지름 c인 타원체. */
+function ellipsoid(cx: number, cy: number, cz: number, a: number, c: number): Shape {
+  return {
+    f: (x, y, z) => (Math.hypot((x - cx) / a, (y - cy) / a, (z - cz) / c) - 1) * Math.min(a, c),
+    bbox: [[cx - a, cy - a, cz - c], [cx + a, cy + a, cz + c]],
+  };
+}
+
 const CX = 8;
 // 머리 중심과 반지름
 const HX = CX, HY = 7.4, HZ = 21, HR = 6.2;
@@ -36,10 +44,18 @@ function headParts(turn: 1 | -1): Part[] {
     const d: V = [(x - HX) / HR, (y - HY) / HR, (z - HZ) / HR];
     return { u: dot(d, R), v: dot(d, U), f: dot(d, F) };
   };
-  /** 얼굴이 드러나는 영역 안이면 음수. */
+  /** 얼굴 좌표(u, v, f)를 월드 좌표로. */
+  const at = (u: number, v: number, f: number): V => [
+    HX + HR * (u * R[0] + v * U[0] + f * F[0]),
+    HY + HR * (u * R[1] + v * U[1] + f * F[1]),
+    HZ + HR * (u * R[2] + v * U[2] + f * F[2]),
+  ];
+  /** 0~1 삼각파: 정수에서 1, 반에서 0. 앞머리 가닥 끝을 뾰족하게 만든다. */
+  const tri = (t: number) => Math.abs(t - Math.floor(t) - 0.5) * 2;
+  /** 얼굴이 드러나는 영역 안이면 음수. 앞머리는 가르마가 한쪽으로 치우친 뾰족한 가닥들. */
   const faceOpening = (x: number, y: number, z: number) => {
     const { u, v, f } = faceCoords(x, y, z);
-    const fringe = 0.2 + 0.07 * Math.sin(u * 11);
+    const fringe = 0.1 + 0.2 * tri((u + 0.18) * 3.4) + (u < -0.18 ? 0.06 : 0);
     return Math.max(0.2 - f, v - fringe, Math.abs(u) - 0.8) * HR;
   };
   const faceMat: MatFn = (p) => {
@@ -51,11 +67,34 @@ function headParts(turn: 1 | -1): Part[] {
     // 얼굴은 한 단계 밝게 칠해 턱 밑이 어둡게 뭉개지지 않게 한다
     return { m: 'skin', shift: 1 };
   };
-  // 피부 구 위에 얼굴 자리만 뚫린 머리카락 껍데기를 씌운다
-  return [
+  /** 머리카락: 정수리 아래쪽 비스듬한 면에 윤기 띠(한 단계 밝게). */
+  const hairMat: MatFn = (_p, n) => {
+    const shine = n[2] > 0.42 && n[2] < 0.68 && n[1] - n[0] > -0.1;
+    return shine ? { m: 'hair', shift: 1 } : 'hair';
+  };
+  /** 점 여러 개를 잇는 가닥(캡슐 사슬). 반지름은 끝으로 갈수록 가늘어진다. */
+  const strand = (pts: V[], r0: number, r1: number): Part[] =>
+    pts.slice(1).map((b, i) => {
+      const r = r0 + (r1 - r0) * (i / Math.max(1, pts.length - 2));
+      return part(capsule(pts[i], b, r), hairMat);
+    });
+
+  const parts: Part[] = [
+    // 피부 구 위에 얼굴 자리만 뚫린 머리카락 껍데기를 씌운다
     part(sphere(HX, HY, HZ, HR), faceMat),
-    part(subtract(sphere(HX, HY - 0.3, HZ + 0.3, HR + 0.45), faceOpening), 'hair', { dither: true }),
+    part(subtract(ellipsoid(HX, HY - 0.3, HZ + 0.2, HR + 0.7, HR + 0.2), faceOpening), hairMat, { dither: true }),
   ];
+  // 옆머리: 볼 옆으로 턱까지 내려와 끝이 안쪽으로 말리는 단발
+  for (const s of [-1, 1]) {
+    parts.push(...strand([at(s * 0.82, 0.25, 0.3), at(s * 0.98, -0.4, 0.25), at(s * 0.84, -0.9, 0.42)], 1.6, 1.0));
+  }
+  // 뒷머리: 목덜미에서 바깥으로 살짝 뻗친다
+  for (const u of [-0.5, 0, 0.5]) {
+    parts.push(...strand([at(u, -0.35, -0.75), at(u * 1.3, -0.8, -0.95)], 1.3, 1.3));
+  }
+  // 바보털: 정수리에서 한 가닥 솟아 앞으로 휜다
+  parts.push(...strand([at(0, 0.95, -0.15), at(0.05, 1.45, -0.05), at(0.25, 1.6, 0.2), at(0.5, 1.5, 0.4)], 1.0, 0.75));
+  return parts;
 }
 
 function protagonistModel(turn: 1 | -1): ObjectRecipe {
