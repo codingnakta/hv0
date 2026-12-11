@@ -193,3 +193,6 @@ const RIGHT = LEFT.map((rows) => mirror(rows, { L: 'h', h: 'L' }));
 export const FRAMES: Record<'front' | 'left' | 'right' | 'back', string[][]> = {
   front: FRONT, left: LEFT, right: RIGHT, back: BACK,
 };
+
+/** 재생 순서: 바퀴를 한 번 밀고 돌아온다. */
+export const CYCLE = [0, 1];

@@ -14,13 +14,13 @@
 <label><input type="checkbox" id="night"> 밤 배경</label>
 <div class="row" id="row"></div>
 <script>
-const dirs = ["front","left","right","back"], fw = 24, fh = 24, nf = 2, Z = 8;
+const dirs = ["front","left","right","back"], fw = 24, fh = 24, cycle = [0,1], Z = 8;
 const names = { front: '앞', back: '뒤', left: '왼쪽', right: '오른쪽' };
 const img = new Image();
 img.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAABgCAYAAABbjPFwAAAEGklEQVR42u2bsYoUQRCG+z0MzI0MjIRDQdHsHuDQwCfQUAQNDQ4zQ8HAi8TkQhPBQDDxHRTMfADTkVqo5d+67p6q6qpZd+4Wit2b6f7+q+6d6el/u0txvK5dvzFRlKRXKp/A305P0gRS+Qf3z3NXYrAAxn/H54q/zl9tg8CtsAql8hHcg8r4+PS+SiSVz3ALGAXmRLL524soM4FM/gWBv9/f73zmwL9HEojmVwU0wXBPApH8HQEqzAA6LqF4zJNABn+9CWi6WHOry+ZvBbjg5rb34UUTTOe4nKUHsvjN4Z2FMFrlPI8PYXwsRO9nn75s4uXrd9PP33827/iZz2OduR5I49OJm7fuTCdPnk8I5yBo7TP/A1SH6hKjJsJ8Pu/hY/2iEagJyaAyGgHZQHyn0fC5bK+BmgLHj990QyvQaiAN39UDGvjth882weUtPeDhm3qAjzEIK9WOW3vAwzf1AB979ODuJqSAPG7tAQ+/2wO129zp27Pp89cf3aAy3ttoNF814HgHsKX56/KCVuEJrcYbivSFUvnSu4nyhBbhW7wb9XP6Unyrd6Oe7i3EN3s3ngQy+QUn09K7iUogk19qDkFWAhn8gs/3KMDOQFQCWfz1JCC7ODqBLP52gJHeTEsE4ZpBJ5tfHd41fg09t3cnGwvytyJob7Bnw99f2SI48fDyeaI/xMeK0p/BaSGHnIJ6+eg8uPk9pwDh1Boc3Ym2gU89SxyeRnLQ3+qvDhViK0MGJ4BgTEKbgIbPbH5X8dHKuHd0fCFYoDbx1gho+a4GQqOJW4MvGgyvgJVv6gH0YNCLkVc9+j6Wa8DKN18DdKLlychKmATGXOtn8rsejbas1wOK4l8Of+hqndA++AfrCSFcY3eM+EIp/FX4QtZFSZ4FTxl8t4D2IszmmwTk2p7oBDx8s4BcYbJvvkqAj8ulMVEJjPAvZwLRXyE3f8fqaAjwMbnWx+IJZfELzoo063o8j9WZ/II/QNeeVagl2B/CpTHWUbjF50UgI/wilw7UPBq5zsfaC3P8WgLmXqjNf1Gk5x9p+a35L/X0CL9oHIiev2PhtxyIEX7ReEA1b4cENK2kaaARvkpAOsfcaiww51TM9cAI3+QBoUDN//FcA6N8k0dj8X2W5Js8mshFsJH89awVulontC++xreJ3EcWxp/zbGq/33r2kaXwPVulMpfbmPjeTWpa7yabPywwdxFm89eVgFdEm0AG3y2AZTMS0PLXk4CsFJ1AFn+nhTSDDY6c6Ofsi999dK25ZJE/uYbwe/u8ZMhlMmVwH9kwf24fmTScoveRafjmXUyWLSKefWRavnsfGVWu2RsYWoFWA2n4mgZKF6jtI7PyXfvIeiJyh5FnH5mF79pHxiK1kHcVzz4yC9+0jyzDXcjmH+TrH8QV6T5m8jYZAAAAAElFTkSuQmCC';
 const row = document.getElementById('row');
-const views = [...dirs.map((d, i) => ({ label: names[d] ?? d, pick: (t) => [i, t % nf] })),
-  { label: '돌아보기', pick: (t) => [[0, 1, 3, 2][Math.floor(t / 4) % 4], t % nf] }];
+const views = [...dirs.map((d, i) => ({ label: names[d] ?? d, pick: (t) => [i, cycle[t % cycle.length]] })),
+  { label: '돌아보기', pick: (t) => [[0, 1, 3, 2][Math.floor(t / 8) % 4], cycle[t % cycle.length]] }];
 const cans = views.map((v) => {
   const f = document.createElement('figure');
   const c = document.createElement('canvas'); c.width = fw * Z; c.height = fh * Z;

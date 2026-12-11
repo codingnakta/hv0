@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>protagonist_child 움직임 미리 보기</title>
+<style>
+  body { margin: 0; padding: 24px; background: #878a92; font: 14px/1.4 system-ui, sans-serif; color: #1b1f2a; }
+  h1 { font-size: 16px; margin: 0 0 16px; }
+  .row { display: flex; flex-wrap: wrap; gap: 24px; }
+  figure { margin: 0; text-align: center; }
+  canvas { image-rendering: pixelated; background: #9aa0aa; border-radius: 4px; display: block; }
+  figcaption { margin-top: 6px; }
+  .night canvas { background: #1c2238; }
+  label { display: inline-flex; gap: 6px; align-items: center; margin: 0 0 16px; }
+</style></head><body>
+<h1>protagonist_child: 방향별 움직임 (24×24px, 8배)</h1>
+<label><input type="checkbox" id="night"> 밤 배경</label>
+<div class="row" id="row"></div>
+<script>
+const dirs = ["front","left","right","back"], fw = 24, fh = 24, cycle = [0,1,0,2], Z = 8;
+const names = { front: '앞', back: '뒤', left: '왼쪽', right: '오른쪽' };
+const img = new Image();
+img.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABgCAYAAAC+EjQcAAADNklEQVR42u2cMY4TQRBF5x4E5IiQiHglJJLN9xIQI8QBuAAZARGb7SFWQtzCByAmXdQjalTT0z32dP9az7d/SyXbI+/7rtJMe1x/u4dBQ+PZx4uXr55SiF+BP369CxOg5qs4K6ejhQmgTlNavgEOD1/GSOBStApR808BW9x/uBljiwg7fxI4BvciLQmw8qfJ7O+v72P456VjLQkw8xcCx6I3ATb+QiC9zqH+WG8CbHwVSJdY5yVmIukPQ+AXwF/chR5+fJoF4m6UnT8KfH7883R4fzM++rBjvQnQ8g1+TOD22+/mS4CZP9gs74Xy8O+5Nv4k8vbdx9XovQSY+QsBm9SiEmDjz05VOxXz14h+TZoPUkTx88/v9YaIBKACWY8YzS/xoD3p0v0CsuN3quYeWBoa8sLOxpftoyLJF5MvJl9sT77YFk+ptSXKyp/9frHeLjoBZv5QcgGiEmDkz5pNXiCBkAmw8lWg1lMUnQArf8gbV2aT5CIevjUBZv6qp5TfmaI9KxZ+0T6xSFYJquvHzp8JJLAX+Pn6DSwBY7PxQwtk84T/8Ez8hXWSxHILBXEJ1/wqBn7VOkH3aIxtEymab1yUnbRaIHQb1HORRfLfYp4PzcP7SmgvrMRNj2luQMw/xvGsCF8vzFuqcaM9MflkGjse8sdk96g4IadkyVNCf9NQ8T30WC+3x7ei5MsXAwp4h/Ja+CcJ5Guu0AnsmX+yQL565lr4qwJ2LF9WhEqAga8CIQXQlwADv/q/NfbcmlCtXUZ2fvVOdM1jQtzp0vF99y13BnrXcl0Cf2pbegEvhEgg53uNvfPPViDT6W2uR/Nn13DNG0P92oav5XomftGiifCWor2raO9tJhLhj9W8K+SasZL3Bj+L0B5ZyQdD6tTWi5U8M3iHMbKRHtFVjM5DQ2NvXtKF8GX7qEh79JXY+fLFQLaJ9lHUPor9Aq3GHitfBVKBVCAV6KwF2iKS3tN6n8LMX9yFlpxIpGfFyB/WdpBDOBvUfIPn7c+8Fdoqws6fuwD/11b5MAHEPoeM/EnEr63KA7WNHytf+yi2eGFs+xxG79MYvo9i+D6Hwfs0hu+jeA5/aovmP7mZbUE3K5hgAAAAAElFTkSuQmCC';
+const row = document.getElementById('row');
+const views = [...dirs.map((d, i) => ({ label: names[d] ?? d, pick: (t) => [i, cycle[t % cycle.length]] })),
+  { label: '돌아보기', pick: (t) => [[0, 1, 3, 2][Math.floor(t / 8) % 4], cycle[t % cycle.length]] }];
+const cans = views.map((v) => {
+  const f = document.createElement('figure');
+  const c = document.createElement('canvas'); c.width = fw * Z; c.height = fh * Z;
+  const cap = document.createElement('figcaption'); cap.textContent = v.label;
+  f.append(c, cap); row.append(f);
+  const x = c.getContext('2d'); x.imageSmoothingEnabled = false;
+  return [c, x];
+});
+document.getElementById('night').onchange = (e) => document.body.classList.toggle('night', e.target.checked);
+let t = 0;
+function draw() {
+  views.forEach((v, k) => {
+    const [d, f] = v.pick(t), [c, x] = cans[k];
+    x.clearRect(0, 0, c.width, c.height);
+    x.drawImage(img, f * fw, d * fh, fw, fh, 0, 0, fw * Z, fh * Z);
+  });
+  t++;
+}
+img.onload = () => { draw(); setInterval(draw, 250); };
+</script></body></html>

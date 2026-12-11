@@ -29,7 +29,7 @@ for (const c of CHARACTERS) {
   grids.forEach((frames, row) => frames.forEach((img, col) => blit(sheet, img, col * fw, row * fh)));
   const dir = `${out}/characters`;
   sheet.save(`${dir}/${c.key}.png`);
-  const meta = { image: `${c.key}.png`, frame: [fw, fh], frames: nf, directions: dirs };
+  const meta = { image: `${c.key}.png`, frame: [fw, fh], frames: nf, directions: dirs, cycle: c.cycle };
   writeFileSync(`${dir}/${c.key}.json`, JSON.stringify(meta, null, 2));
   console.log(`${c.key.padEnd(20)} ${dirs.length} directions x ${nf} frames, ${fw}x${fh}`);
 
@@ -49,11 +49,11 @@ for (const c of CHARACTERS) {
 
   // 움직임 미리 보기: 방향마다 프레임을 번갈아 보여 주고, 마지막 칸은 네 방향을 돌아본다.
   const b64 = readFileSync(`${dir}/${c.key}.png`).toString('base64');
-  writeFileSync(`${dir}/${c.key}-preview.html`, previewHtml(c.key, b64, fw, fh, nf, dirs));
+  writeFileSync(`${dir}/${c.key}-preview.html`, previewHtml(c.key, b64, fw, fh, c.cycle, dirs));
 }
 console.log(`characters -> ${out}/characters/`);
 
-function previewHtml(key: string, b64: string, fw: number, fh: number, nf: number, dirs: string[]): string {
+function previewHtml(key: string, b64: string, fw: number, fh: number, cycle: number[], dirs: string[]): string {
   const Z = 8;
   return `<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><title>${key} 움직임 미리 보기</title>
@@ -71,13 +71,13 @@ function previewHtml(key: string, b64: string, fw: number, fh: number, nf: numbe
 <label><input type="checkbox" id="night"> 밤 배경</label>
 <div class="row" id="row"></div>
 <script>
-const dirs = ${JSON.stringify(dirs)}, fw = ${fw}, fh = ${fh}, nf = ${nf}, Z = ${Z};
+const dirs = ${JSON.stringify(dirs)}, fw = ${fw}, fh = ${fh}, cycle = ${JSON.stringify(cycle)}, Z = ${Z};
 const names = { front: '앞', back: '뒤', left: '왼쪽', right: '오른쪽' };
 const img = new Image();
 img.src = 'data:image/png;base64,${b64}';
 const row = document.getElementById('row');
-const views = [...dirs.map((d, i) => ({ label: names[d] ?? d, pick: (t) => [i, t % nf] })),
-  { label: '돌아보기', pick: (t) => [[0, 1, 3, 2][Math.floor(t / 4) % 4], t % nf] }];
+const views = [...dirs.map((d, i) => ({ label: names[d] ?? d, pick: (t) => [i, cycle[t % cycle.length]] })),
+  { label: '돌아보기', pick: (t) => [[0, 1, 3, 2][Math.floor(t / 8) % 4], cycle[t % cycle.length]] }];
 const cans = views.map((v) => {
   const f = document.createElement('figure');
   const c = document.createElement('canvas'); c.width = fw * Z; c.height = fh * Z;
