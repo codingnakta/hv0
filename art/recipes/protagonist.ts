@@ -25,7 +25,9 @@ function ellipsoid(cx: number, cy: number, cz: number, a: number, c: number): Sh
 
 const CX = 8;
 // 머리 중심과 반지름
-const HX = CX, HY = 7.4, HZ = 21, HR = 6.2;
+const HX = CX, HY = 7.2, HZ = 20.2, HR = 5.2;
+/** 머리 크기 비율(처음 잡은 반지름 6.2 기준). 머리카락 두께를 머리 크기에 맞춘다. */
+const K = HR / 6.2;
 type V = [number, number, number];
 const norm = (v: V): V => { const l = Math.hypot(...v); return [v[0] / l, v[1] / l, v[2] / l]; };
 const cross = (a: V, b: V): V => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
@@ -61,7 +63,7 @@ function headParts(turn: 1 | -1): Part[] {
   const faceMat: MatFn = (p) => {
     const { u, v } = faceCoords(p[0], p[1], p[2]);
     for (const s of [-1, 1]) {
-      if (Math.abs(u - s * 0.34) < 0.11 && Math.abs(v + 0.1) < 0.2) return 'eye';
+      if (Math.abs(u - s * 0.34) < 0.12 && Math.abs(v + 0.1) < 0.22) return 'eye';
     }
     // 얼굴은 한 단계 밝게 칠해 턱 밑이 어둡게 뭉개지지 않게 한다
     return { m: 'skin', shift: 1 };
@@ -81,18 +83,18 @@ function headParts(turn: 1 | -1): Part[] {
   const parts: Part[] = [
     // 피부 구 위에 얼굴 자리만 뚫린 머리카락 껍데기를 씌운다
     part(sphere(HX, HY, HZ, HR), faceMat),
-    part(subtract(ellipsoid(HX, HY - 0.3, HZ + 0.2, HR + 0.7, HR + 0.2), faceOpening), hairMat, { dither: true }),
+    part(subtract(ellipsoid(HX, HY - 0.3 * K, HZ + 0.2 * K, HR + 0.7 * K, HR + 0.2 * K), faceOpening), hairMat, { dither: true }),
   ];
   // 옆머리: 볼 옆으로 턱까지 내려와 끝이 안쪽으로 말리는 단발
   for (const s of [-1, 1]) {
-    parts.push(...strand([at(s * 0.82, 0.25, 0.3), at(s * 0.98, -0.4, 0.25), at(s * 0.84, -0.9, 0.42)], 1.6, 1.0));
+    parts.push(...strand([at(s * 0.82, 0.25, 0.3), at(s * 0.98, -0.4, 0.25), at(s * 0.84, -0.9, 0.42)], 1.6 * K, 1.0 * K));
   }
   // 뒷머리: 목덜미에서 바깥으로 살짝 뻗친다
   for (const u of [-0.5, 0, 0.5]) {
-    parts.push(...strand([at(u, -0.35, -0.75), at(u * 1.3, -0.8, -0.95)], 1.3, 1.3));
+    parts.push(...strand([at(u, -0.35, -0.75), at(u * 1.3, -0.8, -0.95)], 1.3 * K, 1.3 * K));
   }
   // 바보털: 정수리에서 한 가닥 솟아 앞으로 휜다
-  parts.push(...strand([at(0, 0.95, -0.15), at(0.05, 1.45, -0.05), at(0.25, 1.6, 0.2), at(0.5, 1.5, 0.4)], 1.0, 0.75));
+  parts.push(...strand([at(0, 0.95, -0.15), at(0.05, 1.55, -0.05), at(0.3, 1.75, 0.25), at(0.6, 1.6, 0.45)], 0.95, 0.75));
   return parts;
 }
 
@@ -111,8 +113,8 @@ function protagonistModel(turn: 1 | -1): ObjectRecipe {
   parts.push(part(box(3.4, 4.4, 7, 12.6, 12.4, 8.4), 'seat'));                 // 방석
   parts.push(part(box(3.6, 3.4, 8, 12.4, 4.6, 17), 'seat'));                   // 등받이
   for (const x of [3.8, 12.2]) {
-    parts.push(part(capsule([x, 3.6, 8], [x, 3.0, 18.5], 0.55), 'metal'));     // 손잡이 기둥
-    parts.push(part(capsule([x, 3.0, 18.5], [x, 1.4, 18.5], 0.7), 'tire'));    // 손잡이
+    parts.push(part(capsule([x, 3.6, 8], [x, 3.0, 17.6], 0.55), 'metal'));     // 손잡이 기둥
+    parts.push(part(capsule([x, 3.0, 17.6], [x, 1.4, 17.6], 0.7), 'tire'));    // 손잡이
     parts.push(part(capsule([x, 12, 7.2], [x, 14, 2.2], 0.5), 'metal'));       // 앞 다리
     parts.push(part(sphere(x, 13.8, 1.1, 1.1), 'tire', { dither: true }));      // 앞바퀴
   }
