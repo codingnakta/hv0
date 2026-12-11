@@ -1,4 +1,4 @@
-// 주인공: 휠체어에 앉은 2등신 캐릭터. 무릎 위에 엄마의 노란 수첩. 네 방향은 맨 아래 protagonist().
+// 주인공: 휠체어에 앉은 2등신 캐릭터. 두 손은 무릎 위에. 네 방향은 맨 아래 protagonist().
 // 바닥 1x1칸(16단위), 앞면은 +Y(화면 왼쪽 아래). 단위는 월드 단위, z는 위쪽.
 import {
   box, capsule, part, sphere, subtract,
@@ -126,15 +126,12 @@ function protagonistModel(turn: 1 | -1): ObjectRecipe {
     parts.push(part(capsule([x, 12.6, 9], [x, 13.4, 3.6], 1.5), 'pants'));     // 정강이
     parts.push(part(capsule([x, 13.6, 3.0], [x, 15, 3.0], 1.4), 'shoe'));      // 신발
   }
-  // 팔: 어깨에서 무릎 위 수첩으로
+  // 팔: 어깨에서 내려와 두 손을 허벅지 위에 얹는다
   for (const s of [-1, 1]) {
-    parts.push(part(capsule([CX + s * 4.2, 6.6, 14.6], [CX + s * 3.6, 9.6, 11.4], 1.3), 'hoodie'));
-    parts.push(part(capsule([CX + s * 3.6, 9.6, 11.4], [CX + s * 2.4, 11.2, 11.6], 1.1), 'hoodie'));
-    parts.push(part(sphere(CX + s * 2.0, 11.8, 11.8, 1.15), 'skin'));          // 손
+    parts.push(part(capsule([CX + s * 4.2, 6.6, 14.6], [CX + s * 3.8, 9.4, 11.6], 1.3), 'hoodie'));
+    parts.push(part(capsule([CX + s * 3.8, 9.4, 11.6], [CX + s * 2.8, 10.8, 11.8], 1.1), 'hoodie'));
+    parts.push(part(sphere(CX + s * 2.4, 11.4, 11.8, 1.15), 'skin'));          // 손
   }
-  // 노란 수첩
-  parts.push(part(box(CX - 2.6, 9.8, 11.2, CX + 2.6, 13, 12.2), (p, n) =>
-    n[2] > 0.7 ? 'notebook' : { m: 'notebook', shift: -1 }));
 
   // ---- 머리
   parts.push(...headParts(turn));

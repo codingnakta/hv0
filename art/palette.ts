@@ -24,7 +24,6 @@ export const HV: Palette = {
     hoodie: { ramp: 'hoodie' },
     pants: { ramp: 'pants' },
     shoe: { ramp: 'shoe' },
-    notebook: { ramp: 'yellow' },
     metal: { ramp: 'metal' },
     tire: { ramp: 'tire' },
     seat: { ramp: 'seat' },
