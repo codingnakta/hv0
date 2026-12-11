@@ -2,6 +2,7 @@
 // 바닥 1x1칸(16단위), 앞면은 +Y(화면 왼쪽 아래). 단위는 월드 단위, z는 위쪽.
 import {
   box, capsule, part, sphere, subtract,
+  rotatePoint, toScreen,
   type MatFn, type Part, type Shape,
 } from '../../tools/pixel-kit/src/iso.ts';
 import type { ObjectRecipe } from '../../tools/pixel-kit/src/recipe.ts';
@@ -34,10 +35,12 @@ const cross = (a: V, b: V): V => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] 
 const dot = (a: V, b: V) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
 /**
+ * view: 이 모형을 몇 번 돌려서 뽑는지(turned의 q). 눈을 화면 픽셀 기준으로 찍을 때 쓴다.
+ *
  * 머리. 몸은 정면(+Y)을 보고, 고개만 옆(turn: +1이면 +X, -1이면 -X)과 위로 조금 돌린다.
  * 카메라는 +X+Y 쪽에 있어서, 고개를 카메라 쪽으로 돌려야 두 눈이 다 보인다.
  */
-function headParts(turn: 1 | -1): Part[] {
+function headParts(turn: 1 | -1, view: 0 | 1 | 2 | 3): Part[] {
   const F = norm([0.55 * turn, 0.85, 0.3]);
   const R = norm(cross(F, [0, 0, 1]));  // 얼굴 기준 가로
   const U = cross(R, F);                 // 얼굴 기준 위쪽
@@ -60,10 +63,21 @@ function headParts(turn: 1 | -1): Part[] {
     const fringe = 0.1 + 0.2 * tri((u + 0.18) * 3.4) + (u < -0.18 ? 0.06 : 0);
     return Math.max(0.2 - f, v - fringe, Math.abs(u) - 0.8) * HR;
   };
+  // 눈은 구 표면이 아니라 화면 픽셀로 찍는다. 비스듬한 구에 그리면 두 눈이 서로 다르게
+  // 찌그러지기 때문이다. 두 눈 모두 가로 1px, 세로 2px, 같은 줄.
+  const screen = (p: V) => {
+    const [x, y] = rotatePoint(p[0], p[1], view, 16, 16);
+    return toScreen(x, y, p[2]);
+  };
+  const eyeAt = (s: number) => screen(at(s * 0.34, -0.12, Math.sqrt(1 - 0.34 ** 2 - 0.12 ** 2)));
+  const [eL, eR] = [eyeAt(-1), eyeAt(1)];
+  const eyeCols = [Math.floor(eL[0]), Math.floor(eR[0])];
+  const eyeTop = Math.round((eL[1] + eR[1]) / 2) - 1;
   const faceMat: MatFn = (p) => {
-    const { u, v } = faceCoords(p[0], p[1], p[2]);
-    for (const s of [-1, 1]) {
-      if (Math.abs(u - s * 0.34) < 0.12 && Math.abs(v + 0.1) < 0.22) return 'eye';
+    if (faceCoords(p[0], p[1], p[2]).f > 0.5) {
+      const [sx, sy] = screen(p);
+      const col = Math.floor(sx), row = Math.floor(sy);
+      if (eyeCols.includes(col) && (row === eyeTop || row === eyeTop + 1)) return 'eye';
     }
     // 얼굴은 한 단계 밝게 칠해 턱 밑이 어둡게 뭉개지지 않게 한다
     return { m: 'skin', shift: 1 };
@@ -98,7 +112,7 @@ function headParts(turn: 1 | -1): Part[] {
   return parts;
 }
 
-function protagonistModel(turn: 1 | -1): ObjectRecipe {
+function protagonistModel(turn: 1 | -1, view: 0 | 1 | 2 | 3): ObjectRecipe {
   const parts: Part[] = [];
 
   // ---- 휠체어
@@ -136,7 +150,7 @@ function protagonistModel(turn: 1 | -1): ObjectRecipe {
   }
 
   // ---- 머리
-  parts.push(...headParts(turn));
+  parts.push(...headParts(turn, view));
 
   return { key: 'protagonist', footprint: [1, 1], parts };
 }
@@ -147,6 +161,6 @@ function protagonistModel(turn: 1 | -1): ObjectRecipe {
  * 이미지를 좌우로 뒤집지 않으므로 빛은 모든 방향에서 왼쪽 위로 같다.
  */
 export function protagonist(): ObjectRecipe[] {
-  const a = protagonistModel(1), b = protagonistModel(-1);
-  return [a, turned(a, 1), turned(a, 2), turned(b, 3)];
+  const a = protagonistModel(1, 0);
+  return [a, turned(protagonistModel(1, 1), 1), turned(protagonistModel(1, 2), 2), turned(protagonistModel(-1, 3), 3)];
 }
