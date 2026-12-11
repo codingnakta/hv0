@@ -1,0 +1,3 @@
+[submodule "tools/pixel-kit"]
+	path = tools/pixel-kit
+	url = https://github.com/codingnakta/pixel-kit
