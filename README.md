@@ -4,6 +4,7 @@
 
 - [`docs/story-bible.md`](docs/story-bible.md): 세부 스토리 바이블 (세계관, 인물, 에피소드, 엔딩)
 - [`docs/branch-map.md`](docs/branch-map.md): 분기 지도 (변수, 선택표, 진실·엔딩 열림 조건)
+- [`docs/tech-stack.md`](docs/tech-stack.md): 기술 스택 및 개발 기준 v1.0 (Phaser 4, React, Zustand, Vite, Electron, SUIT Variable)
 - [`src/branch-flags.js`](src/branch-flags.js): 상태와 플래그, 선택 효과, 엔딩 계산 (ES 모듈)
 
 ## 그래픽
