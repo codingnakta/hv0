@@ -62,7 +62,6 @@ function headParts(turn: 1 | -1): Part[] {
     const { u, v } = faceCoords(p[0], p[1], p[2]);
     for (const s of [-1, 1]) {
       if (Math.abs(u - s * 0.34) < 0.11 && Math.abs(v + 0.1) < 0.2) return 'eye';
-      if (Math.abs(u - s * 0.55) < 0.12 && Math.abs(v + 0.4) < 0.07) return 'blush';
     }
     // 얼굴은 한 단계 밝게 칠해 턱 밑이 어둡게 뭉개지지 않게 한다
     return { m: 'skin', shift: 1 };
